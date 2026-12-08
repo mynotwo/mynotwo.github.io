@@ -60,26 +60,36 @@ featured:
 
 more:
   - id: work-kvbytepack
-    title: "KVBytePack: when do smaller KV records pay for their codec cost?"
+    title: "KVBytePack: finding and fixing the exact bytes breaking LLM prompt caches"
     links:
       - label: "Code"
         url: "https://github.com/mynotwo/kvbytepack"
-      - label: "CPU cost and memory measurements"
+      - label: "Interactive calculator"
+        url: "https://mynotwo.github.io/kvbytepack/"
+      - label: "6 real-world bug reproductions"
+        url: "https://github.com/mynotwo/kvbytepack/blob/main/docs/case-studies/real-world-cache-bugs.md"
+      - label: "CPU codec measurements"
         url: "https://github.com/mynotwo/kvbytepack/blob/main/docs/cpu-decode.md"
     paragraphs:
-      - "Rearranging KV bytes by channel and byte plane raises the median Zstd level 1 compression ratio of BF16 KV payloads from 1.29× to 1.60× (50 cells across two Qwen models, repeated-paragraph inputs), and the codec is byte-exact. Against a matched raw-Zstd control on complete records from one small model, a serial-transfer model puts break-even near 0.05–0.10 GB/s: on faster links the extra CPU cost outweighs the bytes saved. Records, timings and memory measurements are public."
+      - "A zero-dependency Python SDK, CLI, local dev proxy, and GitHub Action that pinpoints byte-level prefix divergence across OpenAI, Anthropic, LiteLLM, Langfuse, and local server traces, reproducing six real-world cache failure patterns (from Postgres jsonb key reordering to lone text-block shape flips) and lifting simulated demo hit rates from 0% to 87.7%."
+      - "It also includes an optional byte-exact BF16 KV-tensor codec that raises median Zstd level 1 compression from 1.29× to 1.60× across 50 Qwen cells, paired with an offload ROI model showing break-even near 0.05–0.10 GB/s on CPU links."
 
   - id: work-bitexact
-    title: "Bitwise-Reproducible LLM Inference Across Hardware"
+    title: "BitExact LLM: bit-identical BF16 inference across GPUs and CPUs with cryptographic receipts"
     figure: "/images/current-work-bitexact-v4.svg"
     figure_alt: "An H800 GPU, an H100 GPU, an x86 CPU and an Apple M4 Pro CPU all point at a single shared waveform running through 3,696 generated positions."
     links:
+      - label: "Code"
+        url: "https://github.com/mynotwo/bitexact-llm"
+      - label: "7-model H100↔CPU results"
+        url: "https://github.com/mynotwo/bitexact-llm/blob/main/docs/MULTIMODEL_RESULTS.md"
+      - label: "Receipt spec v1"
+        url: "https://github.com/mynotwo/bitexact-llm/blob/main/docs/RECEIPT_SPEC.md"
       - label: "Blog"
         url: "/blog/bitexact-inference/"
-      - label: "Project repository"
-        url: "https://github.com/mynotwo/bitexact-llm"
     paragraphs:
-      - "An integer-arithmetic Llama-3.2-1B engine produced identical logits and sampled tokens on H800 and H100 GPUs and on x86 and Apple M4 Pro CPUs, across 3,696 generated positions (recorded at an earlier revision). The current repository also records a 14-run vLLM plugin suite on one H800 with no token-sequence or logits-hash differences from the standalone integer reference. Reproducibility costs throughput; the blog post covers the trade-offs and what each run certifies."
+      - "Seven unmodified BF16 checkpoints across Llama-3.2-1B, Llama-3.1-8B, Qwen2.5-1.5B/7B, and Qwen3-1.7B/4B/8B reconstruct weights bit-for-bit and pass single-pass prefill verification (100% identical int64 logits and sampled tokens) from H100 Triton to H100 cuBLAS and x86 CPU, backed by ~2.5 KB Ed25519 + RFC 6962 Merkle receipts, WORM compliance ledgers, and O(log L) per-layer fraud-proof bisection."
+      - "Standalone eager serving trades peak concurrency for 0-bit determinism (2.6–7.1 tok/s on H100 for 1B–8B); the repository and blog cover throughput trade-offs and scoped vLLM plugin coverage."
 
   - id: work-agent
     title: "Agents can return the right answer while misreporting how they got it"
