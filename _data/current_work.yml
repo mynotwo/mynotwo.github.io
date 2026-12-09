@@ -45,6 +45,8 @@ featured:
     figure: "/images/current-work-kv-v4.svg"
     figure_alt: "Attention KV and recurrent state offload from an H800 GPU into a bounded store capped at 1 GiB per GPU and restore unchanged; 48 of 48 restores read back byte-identical."
     links:
+      - label: "Paper"
+        url: "/assets/pdfs/aibrix-hybrid-kvcache.pdf"
       - label: "Code"
         url: "https://github.com/mynotwo/aibrix-hybrid-kvcache"
       - label: "Open draft PR #3221"
@@ -62,6 +64,8 @@ more:
   - id: work-kvbytepack
     title: "KVBytePack: finding and fixing the exact bytes breaking LLM prompt caches"
     links:
+      - label: "Paper"
+        url: "/assets/pdfs/kvbytepack.pdf"
       - label: "Code"
         url: "https://github.com/mynotwo/kvbytepack"
       - label: "Interactive calculator"
@@ -79,6 +83,8 @@ more:
     figure: "/images/current-work-bitexact-v4.svg"
     figure_alt: "An H800 GPU, an H100 GPU, an x86 CPU and an Apple M4 Pro CPU all point at a single shared waveform running through 3,696 generated positions."
     links:
+      - label: "Paper"
+        url: "/assets/pdfs/bitexact-llm.pdf"
       - label: "Code"
         url: "https://github.com/mynotwo/bitexact-llm"
       - label: "7-model H100↔CPU results"

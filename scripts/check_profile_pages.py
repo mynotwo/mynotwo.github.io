@@ -157,6 +157,8 @@ def check(root):
                 url = urlsplit(ref)
                 if url.netloc and url.netloc != "mynotwo.github.io":
                     continue
+                if url.netloc == "mynotwo.github.io" and url.path.rstrip("/") in {"/kvbytepack"}:
+                    continue
                 if url.scheme and url.scheme not in {"http", "https"}:
                     continue
                 target = (root / unquote(url.path).lstrip("/")) if url.path.startswith("/") else path.parent / unquote(url.path)

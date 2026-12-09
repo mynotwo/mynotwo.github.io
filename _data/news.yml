@@ -1,6 +1,6 @@
 # 顺序 = 显示顺序(最新在最上)
 - date: "2026.12"
-  content: "Released [KVBytePack v0.5.0](https://github.com/mynotwo/kvbytepack) (zero-dependency prompt-cache auditor and fixer) and updated [BitExact LLM](https://github.com/mynotwo/bitexact-llm) with 7-model H100-to-CPU verified BF16 receipts."
+  content: "Released technical reports for [BitExact LLM](/assets/pdfs/bitexact-llm.pdf) ([code](https://github.com/mynotwo/bitexact-llm), 7-model H100-to-CPU verified BF16 receipts), [KVBytePack v0.5.0](/assets/pdfs/kvbytepack.pdf) ([code](https://github.com/mynotwo/kvbytepack), zero-dependency prompt-cache auditor and fixer), and [AIBrix Hybrid KV Cache](/assets/pdfs/aibrix-hybrid-kvcache.pdf) ([code](https://github.com/mynotwo/aibrix-hybrid-kvcache), variable-payload storage contracts)."
 
 - date: "2026.10"
   content: "Released an experimental source preview of [AIBrix Hybrid KV Cache](https://github.com/mynotwo/aibrix-hybrid-kvcache)."

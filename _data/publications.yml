@@ -305,6 +305,61 @@
     }
 
 - theme: "AI Systems & Inference"
+  title: "BitExact LLM: Cross-Hardware Bit-Identical BF16 Inference with Cryptographic Execution Receipts"
+  authors: "**Yu Mao**"
+  venue: "Preprint 2026"
+  first_author: true
+  pdf: /assets/pdfs/bitexact-llm.pdf
+  code: "https://github.com/mynotwo/bitexact-llm"
+  image: /images/papers/bitexact-llm.png
+  bibtex: |
+    @misc{mao2026bitexact,
+      title        = {{BitExact LLM}: Cross-Hardware Bit-Identical {BF16} Inference with Cryptographic Execution Receipts},
+      author       = {Mao, Yu},
+      year         = {2026},
+      month        = dec,
+      howpublished = {Technical Report},
+      url          = {https://mynotwo.github.io/assets/pdfs/bitexact-llm.pdf}
+    }
+
+- theme: "AI Systems & Inference"
+  title: "KVBytePack: Diagnosing Byte-Level Prompt-Cache Breaks and Modeling Byte-Exact KV-Cache Compression"
+  authors: "**Yu Mao**"
+  venue: "Preprint 2026"
+  first_author: true
+  pdf: /assets/pdfs/kvbytepack.pdf
+  code: "https://github.com/mynotwo/kvbytepack"
+  image: /images/papers/kvbytepack.png
+  bibtex: |
+    @misc{mao2026kvbytepack,
+      title        = {{KVBytePack}: Diagnosing Byte-Level Prompt-Cache Breaks and Modeling Byte-Exact {KV}-Cache Compression},
+      author       = {Mao, Yu},
+      year         = {2026},
+      month        = dec,
+      howpublished = {Technical Report},
+      url          = {https://mynotwo.github.io/assets/pdfs/kvbytepack.pdf}
+    }
+
+- theme: "AI Systems & Inference"
+  title: "Storage Contracts for Hybrid KV-Cache Offloading: Variable-Payload Semantics, Envelope Accounting, and Unresolved Model Equivalence"
+  authors: "**Yu Mao**"
+  venue: "Preprint 2026"
+  first_author: true
+  pdf: /assets/pdfs/aibrix-hybrid-kvcache.pdf
+  code: "https://github.com/mynotwo/aibrix-hybrid-kvcache"
+  benchmark: /kvcache-bench/
+  image: /images/papers/aibrix-hybrid-kvcache.png
+  bibtex: |
+    @misc{mao2026aibrixhybrid,
+      title        = {Storage Contracts for Hybrid {KV}-Cache Offloading: Variable-Payload Semantics, Envelope Accounting, and Unresolved Model Equivalence},
+      author       = {Mao, Yu},
+      year         = {2026},
+      month        = dec,
+      howpublished = {Technical Report},
+      url          = {https://mynotwo.github.io/assets/pdfs/aibrix-hybrid-kvcache.pdf}
+    }
+
+- theme: "AI Systems & Inference"
   title: "Hitcher: Efficient GPU-based Vector Search via Cluster-Centric Kernel and Hitch-Ride Ordering"
   authors: "Q. Zhou, C. Li, G. Jiang, C. Ma, X. Yan, **Yu Mao**, M.-C. Yang, J. Cheng"
   venue: "KDD 2026"
