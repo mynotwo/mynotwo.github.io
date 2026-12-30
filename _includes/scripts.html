@@ -1,7 +1,6 @@
 <script src="/assets/js/main.min.js"></script>
 
 {% include analytics.html %}
-{% include fetch_google_scholar_stats.html %}
 {% include view-count-script.html %}
 
 <!-- Copy buttons: `data-copy-text` copies that text; `data-copy-code` copies the
@@ -375,49 +374,6 @@ document.addEventListener('click', function(event) {
     var scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
     bar.style.width = scrollPercent + '%';
   });
-})();
-</script>
-
-<!-- 7. Citation count-up animation -->
-<script>
-(function() {
-  var citEl = document.getElementById('total_cit');
-  if (!citEl) return;
-
-  var animated = false;
-  var observer = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry) {
-      if (entry.isIntersecting && !animated) {
-        animated = true;
-        var target = parseInt(citEl.textContent, 10);
-        if (isNaN(target) || target <= 0) return;
-        var start = 0;
-        var duration = 1500;
-        var startTime = null;
-
-        function step(timestamp) {
-          if (!startTime) startTime = timestamp;
-          var progress = Math.min((timestamp - startTime) / duration, 1);
-          // ease-out quad
-          var eased = 1 - (1 - progress) * (1 - progress);
-          citEl.textContent = Math.floor(eased * target);
-          if (progress < 1) {
-            requestAnimationFrame(step);
-          } else {
-            citEl.textContent = target;
-          }
-        }
-        citEl.textContent = '0';
-        requestAnimationFrame(step);
-        observer.unobserve(citEl);
-      }
-    });
-  }, { threshold: 0.5 });
-
-  // Wait a moment for scholar stats to load
-  setTimeout(function() {
-    observer.observe(citEl);
-  }, 1000);
 })();
 </script>
 

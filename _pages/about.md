@@ -16,7 +16,7 @@ Hi, I'm Yu Mao. Feel free to call me Audrey! I'm a Research Scientist at ByteDan
 
 - [Best Paper Award](https://os-for-agent.github.io/papers/AgenticOS_SOSP_2026_paper_27.pdf) at AgenticOS @ SOSP 2026 for AgentPProf, a semantic profiler for AI agents
 - [Hybrid KV cache offloading](#work-kv){:target="_self"} that I built and open-sourced is in use at TikTok Infra
-- <a href="{{ site.author.googlescholar }}">Google Scholar</a><span id="scholar-summary" hidden>: <span id="scholar_citedby"></span> citations, h-index <span id="scholar_hindex"></span> (as of <span id="scholar_updated"></span>)</span>
+- Open-sourced [BitExact LLM](https://github.com/mynotwo/bitexact-llm) (7-model cross-hardware verified BF16 receipts) and [KVBytePack](https://github.com/mynotwo/kvbytepack) (prompt-cache auditor &amp; fixer)
 
 **Research interests**
 

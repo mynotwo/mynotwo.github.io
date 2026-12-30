@@ -117,7 +117,14 @@ def check(root):
     assert len(list(home.find(cls="hushword-tool--mobile"))) == 1
     assert "Open draft PR #3221" in home.text()
     assert "has not been merged" in home.text()
-    assert "Do small things with great love!" in home.text()
+    assert "LLM inference systems & verifiable AI reliability" in home.text()
+    home_html = (root / "index.html").read_text()
+    pubs_html = (root / "publications/index.html").read_text()
+    assert "scholar-summary" not in home_html
+    assert "fetch_google_scholar_stats" not in home_html
+    assert "gs_data.json" not in home_html
+    assert "show_paper_citations" not in pubs_html
+    assert "show_paper_citations" not in home_html
     article = docs["blog/bitexact-inference/index.html"].text()
     assert "Version note" in article and "971a3e1" in article and "a030ba7" in article
     assert "The current README also identifies incomplete overflow checks" not in article

@@ -16,29 +16,41 @@
 #   paragraphs  body paragraphs (HTML)
 #   caption     optional figure caption (HTML), only with `figure`
 featured:
-  - id: work-rl
-    title: "Two checkpoints with the same accuracy can respond very differently to training"
-    figure: "/images/current-work-rl-v4.svg"
-    figure_alt: "Two anglers sit on the same water, each above a 3.5% surface reading; one line reaches 8.5% over a shallow shelf, the other 55% over a deep trough, after the same correctness-rewarded RL."
+  - id: work-bitexact
+    title: "BitExact LLM: bit-identical BF16 inference across GPUs and CPUs with cryptographic receipts"
+    figure: "/images/current-work-bitexact-v4.svg"
+    figure_alt: "An H800 GPU, an H100 GPU, an x86 CPU and an Apple M4 Pro CPU all point at a single shared waveform running through 3,696 generated positions."
     links:
-      - label: "Blog"
-        url: "/blog/rl-capability-probing/"
       - label: "Paper"
-        url: "https://arxiv.org/abs/2610.01066"
+        url: "/assets/pdfs/bitexact-llm.pdf"
       - label: "Code"
-        url: "https://github.com/mynotwo/rl-random-prob"
-    paragraphs:
-      - "Two OLMo checkpoints both start at 3.5% accuracy on synthetic arithmetic. Under the same correctness-rewarded RL, their best runs reach 8.5% and 55%: current accuracy does not tell us what further training can unlock."
-      - "My first-author paper uses random-reward RL to probe that training response without correctness information in the reward. With the training responses and random rewards held fixed, the later learner still gains more on average (13.7 vs 2.9 points on mid-training rollouts, 16 runs each), so the learner’s starting state matters, not only the data. A reusable capability evaluation framework is in development."
-    caption: "<strong>The same score can hide very different training potential.</strong><br>OLMo-2-7B checkpoints at 462B and 839B pre-training tokens, synthetic GSM, best of 4 correctness-reward runs each."
-
-  - id: work-capacity
-    title: "Omni Profiler: tracing CPU and GPU cost in RL training back to code"
-    links:
+        url: "https://github.com/mynotwo/bitexact-llm"
+      - label: "7-model H100↔CPU results"
+        url: "https://github.com/mynotwo/bitexact-llm/blob/main/docs/MULTIMODEL_RESULTS.md"
+      - label: "Receipt spec v1"
+        url: "https://github.com/mynotwo/bitexact-llm/blob/main/docs/RECEIPT_SPEC.md"
       - label: "Blog"
-        url: "/blog/omni-profiler/"
+        url: "/blog/bitexact-inference/"
     paragraphs:
-      - "I co-developed Omni Profiler, a continuous profiler that connects CPU/GPU memory and compute to Python and native stacks. Seed RL uses it to investigate training bottlenecks and memory growth: high utilization or growing memory alone does not identify the responsible code."
+      - "Seven unmodified BF16 checkpoints across Llama-3.2-1B, Llama-3.1-8B, Qwen2.5-1.5B/7B, and Qwen3-1.7B/4B/8B reconstruct weights bit-for-bit and pass single-pass prefill verification (100% identical int64 logits and sampled tokens) from H100 Triton to H100 cuBLAS and x86 CPU, backed by ~2.5 KB Ed25519 + RFC 6962 Merkle receipts, WORM compliance ledgers, and O(log L) per-layer fraud-proof bisection."
+      - "Standalone eager serving trades peak concurrency for 0-bit determinism (2.6–7.1 tok/s on H100 for 1B–8B); the repository and blog cover throughput trade-offs and scoped vLLM plugin coverage."
+
+  - id: work-kvbytepack
+    title: "KVBytePack: finding and fixing the exact bytes breaking LLM prompt caches"
+    links:
+      - label: "Paper"
+        url: "/assets/pdfs/kvbytepack.pdf"
+      - label: "Code"
+        url: "https://github.com/mynotwo/kvbytepack"
+      - label: "Interactive calculator"
+        url: "https://mynotwo.github.io/kvbytepack/"
+      - label: "6 real-world bug reproductions"
+        url: "https://github.com/mynotwo/kvbytepack/blob/main/docs/case-studies/real-world-cache-bugs.md"
+      - label: "CPU codec measurements"
+        url: "https://github.com/mynotwo/kvbytepack/blob/main/docs/cpu-decode.md"
+    paragraphs:
+      - "A zero-dependency Python SDK, CLI, local dev proxy, and GitHub Action that pinpoints byte-level prefix divergence across OpenAI, Anthropic, LiteLLM, Langfuse, and local server traces, reproducing six real-world cache failure patterns (from Postgres jsonb key reordering to lone text-block shape flips) and lifting simulated demo hit rates from 0% to 87.7%."
+      - "It also includes an optional byte-exact BF16 KV-tensor codec that raises median Zstd level 1 compression from 1.29× to 1.60× across 50 Qwen cells, paired with an offload ROI model showing break-even near 0.05–0.10 GB/s on CPU links."
 
   - id: work-kv
     title: "AIBrix Hybrid KV Cache: offloading recurrent state and attention history together"
@@ -61,41 +73,21 @@ featured:
     caption: "Both parts of a hybrid prefix went through a store capped at 1 GiB per GPU and read back byte-identical in all 48 restores; one private checkpoint, and model-output equivalence is still unresolved."
 
 more:
-  - id: work-kvbytepack
-    title: "KVBytePack: finding and fixing the exact bytes breaking LLM prompt caches"
+  - id: work-rl
+    title: "Two checkpoints with the same accuracy can respond very differently to training"
+    figure: "/images/current-work-rl-v4.svg"
+    figure_alt: "Two anglers sit on the same water, each above a 3.5% surface reading; one line reaches 8.5% over a shallow shelf, the other 55% over a deep trough, after the same correctness-rewarded RL."
     links:
-      - label: "Paper"
-        url: "/assets/pdfs/kvbytepack.pdf"
-      - label: "Code"
-        url: "https://github.com/mynotwo/kvbytepack"
-      - label: "Interactive calculator"
-        url: "https://mynotwo.github.io/kvbytepack/"
-      - label: "6 real-world bug reproductions"
-        url: "https://github.com/mynotwo/kvbytepack/blob/main/docs/case-studies/real-world-cache-bugs.md"
-      - label: "CPU codec measurements"
-        url: "https://github.com/mynotwo/kvbytepack/blob/main/docs/cpu-decode.md"
-    paragraphs:
-      - "A zero-dependency Python SDK, CLI, local dev proxy, and GitHub Action that pinpoints byte-level prefix divergence across OpenAI, Anthropic, LiteLLM, Langfuse, and local server traces, reproducing six real-world cache failure patterns (from Postgres jsonb key reordering to lone text-block shape flips) and lifting simulated demo hit rates from 0% to 87.7%."
-      - "It also includes an optional byte-exact BF16 KV-tensor codec that raises median Zstd level 1 compression from 1.29× to 1.60× across 50 Qwen cells, paired with an offload ROI model showing break-even near 0.05–0.10 GB/s on CPU links."
-
-  - id: work-bitexact
-    title: "BitExact LLM: bit-identical BF16 inference across GPUs and CPUs with cryptographic receipts"
-    figure: "/images/current-work-bitexact-v4.svg"
-    figure_alt: "An H800 GPU, an H100 GPU, an x86 CPU and an Apple M4 Pro CPU all point at a single shared waveform running through 3,696 generated positions."
-    links:
-      - label: "Paper"
-        url: "/assets/pdfs/bitexact-llm.pdf"
-      - label: "Code"
-        url: "https://github.com/mynotwo/bitexact-llm"
-      - label: "7-model H100↔CPU results"
-        url: "https://github.com/mynotwo/bitexact-llm/blob/main/docs/MULTIMODEL_RESULTS.md"
-      - label: "Receipt spec v1"
-        url: "https://github.com/mynotwo/bitexact-llm/blob/main/docs/RECEIPT_SPEC.md"
       - label: "Blog"
-        url: "/blog/bitexact-inference/"
+        url: "/blog/rl-capability-probing/"
+      - label: "Paper"
+        url: "https://arxiv.org/abs/2610.01066"
+      - label: "Code"
+        url: "https://github.com/mynotwo/rl-random-prob"
     paragraphs:
-      - "Seven unmodified BF16 checkpoints across Llama-3.2-1B, Llama-3.1-8B, Qwen2.5-1.5B/7B, and Qwen3-1.7B/4B/8B reconstruct weights bit-for-bit and pass single-pass prefill verification (100% identical int64 logits and sampled tokens) from H100 Triton to H100 cuBLAS and x86 CPU, backed by ~2.5 KB Ed25519 + RFC 6962 Merkle receipts, WORM compliance ledgers, and O(log L) per-layer fraud-proof bisection."
-      - "Standalone eager serving trades peak concurrency for 0-bit determinism (2.6–7.1 tok/s on H100 for 1B–8B); the repository and blog cover throughput trade-offs and scoped vLLM plugin coverage."
+      - "Two OLMo checkpoints both start at 3.5% accuracy on synthetic arithmetic. Under the same correctness-rewarded RL, their best runs reach 8.5% and 55%: current accuracy does not tell us what further training can unlock."
+      - "My first-author paper uses random-reward RL to probe that training response without correctness information in the reward. With the training responses and random rewards held fixed, the later learner still gains more on average (13.7 vs 2.9 points on mid-training rollouts, 16 runs each), so the learner’s starting state matters, not only the data. A reusable capability evaluation framework is in development."
+    caption: "<strong>The same score can hide very different training potential.</strong><br>OLMo-2-7B checkpoints at 462B and 839B pre-training tokens, synthetic GSM, best of 4 correctness-reward runs each."
 
   - id: work-agent
     title: "Agents can return the right answer while misreporting how they got it"
@@ -113,3 +105,11 @@ more:
     paragraphs:
       - "In a behavior-probing experiment, an agent said it had checked web sources before the attached file; the trace shows four file calls before the first web call. The result was correct and the process claim was not, so I evaluate results, execution evidence and resource use separately."
       - "I also coauthored AgentPProf, a semantic profiler for AI agents and winner of the AgenticOS @ SOSP 2026 Best Paper Award."
+
+  - id: work-capacity
+    title: "Omni Profiler: tracing CPU and GPU cost in RL training back to code"
+    links:
+      - label: "Blog"
+        url: "/blog/omni-profiler/"
+    paragraphs:
+      - "I co-developed Omni Profiler, a continuous profiler that connects CPU/GPU memory and compute to Python and native stacks. Seed RL uses it to investigate training bottlenecks and memory growth: high utilization or growing memory alone does not identify the responsible code."

@@ -7,7 +7,7 @@
 
 # Site Settings
 title                    : "Yu Mao"
-description              : "Do small things with great love!"
+description              : "LLM inference systems & verifiable AI reliability — prompt caching, bit-exact inference, and rollout/agent auditing."
 repository               : "mynotwo/mynotwo.github.io"
 
 # google analytics
@@ -41,7 +41,7 @@ author:
   avatar           : "./images/selfie-tetons-center.jpg"
   bio              : "Research Scientist at ByteDance"
   location         : "San Jose, California, USA"
-  email            : "mynotwo@126.com"
+  email            : "mephistiya@gmail.com"
   linkedin         : "yu-m-475219138"
   dblp             : "https://dblp.org/pid/59/5119-1.html"
   github           : "mynotwo"
