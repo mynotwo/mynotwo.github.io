@@ -117,7 +117,7 @@ def check(root):
     assert len(list(home.find(cls="hushword-tool--mobile"))) == 1
     assert "Open draft PR #3221" in home.text()
     assert "has not been merged" in home.text()
-    assert "LLM inference systems & verifiable AI reliability" in home.text()
+    assert "Do small things with great love!" in home.text()
     home_html = (root / "index.html").read_text()
     pubs_html = (root / "publications/index.html").read_text()
     assert "scholar-summary" not in home_html

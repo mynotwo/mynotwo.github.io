@@ -401,12 +401,17 @@ body.blog-page { background-image: none !important; }
 }
 
 .tagline-fancy {
-  font-size: 0.82rem !important;
-  line-height: 1.45 !important;
-  font-weight: 500;
-  color: #4b5563;
-  display: block;
-  overflow: visible;
+  font-family: 'Caveat', cursive !important;
+  font-size: 1.4rem !important;
+  font-weight: 700;
+  transform: rotate(-1.2deg);
+  display: inline-block;
+  background: linear-gradient(90deg, #667eea, #764ba2, #f093fb, #667eea) !important;
+  background-size: 300% 100% !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  animation: shimmer 4s ease-in-out infinite;
 }
 @keyframes shimmer {
   0%, 100% { background-position: 0% 50%; }
